@@ -3,10 +3,10 @@ import assert from "node:assert";
 
 import { VariableDefinitionInfo, ParserEnvironment, StandardScopeInfo } from "./parser_env.js";
 import { AutoTypeSignature, DashResultTypeSignature, EListTypeSignature, ErrorTypeSignature, FormatPathTypeSignature, FormatStringTypeSignature, FullyQualifiedNamespace, LambdaParameterSignature, LambdaTypeSignature, NominalTypeSignature, TemplateTypeSignature, TypeSignature, VoidTypeSignature } from "./type.js";
-import { AbortStatement, AbstractBodyImplementation, AccessEnumExpression, AccessNamespaceConstantExpression, AccessVariableExpression, ArgumentList, AbstractArgumentValue, BinAddExpression, BinDivExpression, BinKeyEqExpression, BinKeyNeqExpression, BinMultExpression, BinSubExpression, BinderInfo, BlockStatement, BodyImplementation, BuiltinBodyImplementation, CallNamespaceFunctionExpression, ConstructorEListExpression, ConstructorLambdaExpression, DebugStatement, EmptyStatement, ErrorExpression, ErrorStatement, Expression, ExpressionBodyImplementation, ExpressionTag, ITest, ITestFail, ITestNone, ITestOk, ITestSome, ITestType, IfTestStatement, IfGuardStatement, IfElseTestStatement, IfElseGuardStatement, IfElifElseStatement, LiteralRegexExpression, LiteralSimpleExpression, LiteralNoneExpression, LiteralTypeDeclValueExpression, MapEntryConstructorExpression, MatchStatement, NamedArgumentValue, NumericEqExpression, NumericGreaterEqExpression, NumericGreaterExpression, NumericLessEqExpression, NumericLessExpression, NumericNeqExpression, ParseAsTypeExpression, PositionalArgumentValue, PostfixAsConvert, PostfixIsTest, PostfixOp, PostfixOperation, PrefixNegateOrPlusOpExpression, PrefixNotOpExpression, StandardBodyImplementation, Statement, SwitchStatement, VariableAssignmentStatement, VariableDeclarationStatement, VariableInitializationStatement, VariableMultiAssignmentStatement, VariableMultiDeclarationStatement, VariableMultiInitializationStatement, SpecialConstructorExpression, ConstructorPrimaryExpression, PostfixAccessFromName, ReturnVoidStatement, ReturnSingleStatement, PostfixInvoke, KeyCompareEqExpression, KeyCompareLessExpression, ReturnMultiStatement, PostfixAccessFromIndex, AccessStaticFieldExpression, CallTypeFunctionExpression, LambdaInvokeExpression, ThisUpdateStatement, VarUpdateStatement, CallRefThisExpression, VoidRefCallStatement, CallRefSelfExpression, CallRefVariableExpression, CallRefInvokeExpression, PostfixAssignFields, ChkLogicExpression, TestValueExpression, AssignValueExpression, ReturnValueExpression, ITestGuard, ITestBinderGuard, ITestSimpleGuard, ITestTypeGuard, PassingArgumentValue, LiteralStringExpression, LiteralCStringExpression, LiteralFormatStringExpression, LiteralFormatCStringExpression, LiteralFormatPathItemExpression, LiteralPathItemExpression, LiteralTypedFormatStringExpression, LiteralTypedStringExpression, LiteralTypedCStringExpression, LiteralTypedPathExpression, FormatStringComponent, FormatStringTextComponent, FormatStringArgComponent, LiteralTypedFormatCStringExpression, LiteralTypedPathFormatExpression, AccessEnvValueExpression, TaskAccessInfoExpression, InterpolateFormatExpression, PostfixSliceOperator, HoleExpression, LogicAndExpression, LogicOrExpression, TaskRunExpression, EnvironmentGenerationExpression, EmptyEnvironmentExpression, CurrentEnvironmentExpression, InitializeEnvironmentExpression, TaskMultiExpression, TaskAllExpression, TaskDashExpression, TaskDashAnyExpression, TaskRaceExpression, TaskRaceAnyExpression, APIInvokeExpression, AgentInvokeExpression, ChkLogicImpliesExpression, ChkLogicBaseExpression, CallTaskActionExpression, SelfUpdateStatement, TaskCheckAndHandleTerminationStatement, TaskStatusStatement, TaskYieldStatement, DispatchTaskStatement, DispatchPatternStatement, HoleStatement, HoleBodyImplementation, SkipArgumentValue, StdArgumentValue, ChkLogicConditionalExpression } from "./body.js";
+import { AbortStatement, AbstractBodyImplementation, AccessEnumExpression, AccessNamespaceConstantExpression, AccessVariableExpression, ArgumentList, AbstractArgumentValue, BinAddExpression, BinDivExpression, BinKeyEqExpression, BinKeyNeqExpression, BinMultExpression, BinSubExpression, BinderInfo, BlockStatement, BodyImplementation, BuiltinBodyImplementation, CallNamespaceFunctionExpression, ConstructorEListExpression, ConstructorLambdaExpression, DebugStatement, EmptyStatement, ErrorExpression, ErrorStatement, Expression, ExpressionBodyImplementation, ExpressionTag, ITest, ITestFail, ITestNone, ITestOk, ITestSome, ITestType, IfTestStatement, IfGuardStatement, IfElseTestStatement, IfElseGuardStatement, IfElifElseStatement, LiteralRegexExpression, LiteralSimpleExpression, LiteralNoneExpression, LiteralTypeDeclValueExpression, MapEntryConstructorExpression, MatchStatement, NamedArgumentValue, NumericEqExpression, NumericGreaterEqExpression, NumericGreaterExpression, NumericLessEqExpression, NumericLessExpression, NumericNeqExpression, ParseAsTypeExpression, PositionalArgumentValue, PostfixAsConvert, PostfixIsTest, PostfixOp, PostfixOperation, PrefixNegateOrPlusOpExpression, PrefixNotOpExpression, StandardBodyImplementation, Statement, SwitchStatement, VariableAssignmentStatement, VariableDeclarationStatement, VariableInitializationStatement, VariableMultiAssignmentStatement, VariableMultiDeclarationStatement, VariableMultiInitializationStatement, SpecialConstructorExpression, ConstructorPrimaryExpression, PostfixAccessFromName, ReturnVoidStatement, ReturnSingleStatement, PostfixInvoke, KeyCompareEqExpression, KeyCompareLessExpression, ReturnMultiStatement, PostfixAccessFromIndex, AccessStaticFieldExpression, CallTypeFunctionExpression, LambdaInvokeExpression, ThisUpdateStatement, VarUpdateStatement, CallRefThisExpression, VoidRefCallStatement, CallRefSelfExpression, CallRefVariableExpression, CallRefInvokeExpression, PostfixAssignFields, ITestGuard, ITestBinderGuard, ITestSimpleGuard, ITestTypeGuard, PassingArgumentValue, LiteralStringExpression, LiteralCStringExpression, LiteralFormatStringExpression, LiteralFormatCStringExpression, LiteralFormatPathItemExpression, LiteralPathItemExpression, LiteralTypedFormatStringExpression, LiteralTypedStringExpression, LiteralTypedCStringExpression, LiteralTypedPathExpression, FormatStringComponent, FormatStringTextComponent, FormatStringArgComponent, LiteralTypedFormatCStringExpression, LiteralTypedPathFormatExpression, AccessEnvValueExpression, TaskAccessInfoExpression, InterpolateFormatExpression, PostfixSliceOperator, HoleExpression, LogicAndExpression, LogicOrExpression, TaskRunExpression, EnvironmentGenerationExpression, EmptyEnvironmentExpression, CurrentEnvironmentExpression, InitializeEnvironmentExpression, TaskMultiExpression, TaskAllExpression, TaskDashExpression, TaskDashAnyExpression, TaskRaceExpression, TaskRaceAnyExpression, APIInvokeExpression, AgentInvokeExpression, CallTaskActionExpression, SelfUpdateStatement, TaskCheckAndHandleTerminationStatement, TaskStatusStatement, TaskYieldStatement, DispatchTaskStatement, DispatchPatternStatement, HoleStatement, HoleBodyImplementation, SkipArgumentValue, StdArgumentValue, TopLevelExpression, TopLevelConditionalExpression, TopLevelAndExpression, TopLevelImpliesExpression, TopLevelBaseExpression, AssignShortCircuitExpression, ReturnDefaultExpression } from "./body.js";
 import { APIDecl, APIResultTypeDecl, AbstractNominalTypeDecl, AdditionalTypeDeclTag, Assembly, ConceptTypeDecl, ConstMemberDecl, DatatypeMemberEntityTypeDecl, DatatypeTypeDecl, DeclarationAttibute, EntityTypeDecl, EnumTypeDecl, EnvironmentVariableInformation, EventListTypeDecl, FunctionInvokeDecl, InternalConceptTypeDecl, InvariantDecl, InvokeTemplateTermDecl, InvokeTemplateTypeRestriction, InvokeTemplateTypeRestrictionClause, LambdaDecl, ListTypeDecl, MapEntryTypeDecl, MapTypeDecl, MemberFieldDecl, MethodDecl, NamespaceDeclaration, NamespaceFunctionDecl, NamespaceUsing, PostConditionDecl, PreConditionDecl, PrimitiveEntityTypeDecl, QueueTypeDecl, ResourceInformation, ResultTypeDecl, SetTypeDecl, StackTypeDecl, TaskActionDecl, TaskDecl, TypeFunctionDecl, TypeTemplateTermDecl, TypedeclTypeDecl, ValidateDecl, WELL_KNOWN_EVENTS_VAR_NAME, WELL_KNOWN_RETURN_VAR_NAME, SomeTypeDecl, OptionTypeDecl, TemplateTermDeclExtraTag, InvokeParameterDecl, OkTypeDecl, FailTypeDecl, APIErrorTypeDecl, APIRejectedTypeDecl, APIDeniedTypeDecl, APIDroppedTypeDecl, APISuccessTypeDecl, InternalEntityTypeDecl, AbstractCollectionTypeDecl, TestAssociation, AgentDecl } from "./assembly.js";
 import { BuildLevel, CodeFileInfo, CodeFormatter, SourceInfo } from "./build_decls.js";
-import { AllAttributes, CoreOnlyAttributes, KeywordStrings, KW__debug, KW_abort, KW_action, KW_agent, KW_api, KW_as, KW_assert, KW_chktest, KW_concept, KW_configs, KW_const, KW_datatype, KW_debug, KW_declare, KW_dispatch, KW_do, KW_elif, KW_else, KW_ensures, KW_entity, KW_enum, KW_env, KW_errtest, KW_event, KW_example, KW_fail, KW_false, KW_field, KW_fn, KW_function, KW_if, KW_inout, KW_invariant, KW_let, KW_match, KW_method, KW_namespace, KW_none, KW_of, KW_ok, KW_out, KW_out_q, KW_parallel, KW_pred, KW_provides, KW_recursive, KW_recursive_q, KW_ref, KW_release, KW_requires, KW_resource, KW_return, KW_safety, KW_self, KW_sequential, KW_slice, KW_softcheck, KW_some, KW_spec, KW_status, KW_switch, KW_task, KW_Task, KW_test, KW_this, KW_true, KW_type, KW_under, KW_using, KW_validate, KW_var, KW_when, KW_yield, LeftScanParens, ParenSymbols, RightScanParens, SpaceRequiredSymbols, SpecialNominalTypes, SpecialPathFormatTypes, SpecialStringFormatTypes, StandardSymbols, SYM_amp, SYM_arrow, SYM_at, SYM_bang, SYM_bangeq, SYM_bangeqeq, SYM_bar, SYM_bigarrow, SYM_colon, SYM_coloncolon, SYM_coma, SYM_div, SYM_dot, SYM_dotdotdot, SYM_eq, SYM_eqeq, SYM_eqeqeq, SYM_gt, SYM_gteq, SYM_hash, SYM_HOLE, SYM_implies, SYM_langle, SYM_lbrace, SYM_lbrack, SYM_lparen, SYM_lparenbar, SYM_lt, SYM_lteq, SYM_minus, SYM_negate, SYM_plus, SYM_positive, SYM_question, SYM_questionquestion, SYM_rangle, SYM_rbrace, SYM_rbrack, SYM_rparen, SYM_rparenbar, SYM_semicolon, SYM_times, TermRestrictions, KW_success } from "./parser_kw.js";
+import { AllAttributes, CoreOnlyAttributes, KeywordStrings, KW__debug, KW_abort, KW_action, KW_agent, KW_api, KW_as, KW_assert, KW_chktest, KW_concept, KW_configs, KW_const, KW_datatype, KW_debug, KW_declare, KW_dispatch, KW_do, KW_elif, KW_else, KW_ensures, KW_entity, KW_enum, KW_env, KW_errtest, KW_event, KW_example, KW_fail, KW_false, KW_field, KW_fn, KW_function, KW_if, KW_inout, KW_invariant, KW_let, KW_match, KW_method, KW_namespace, KW_none, KW_of, KW_ok, KW_out, KW_out_q, KW_parallel, KW_pred, KW_provides, KW_recursive, KW_recursive_q, KW_ref, KW_release, KW_requires, KW_resource, KW_return, KW_safety, KW_self, KW_sequential, KW_slice, KW_softcheck, KW_some, KW_spec, KW_status, KW_switch, KW_task, KW_Task, KW_test, KW_this, KW_true, KW_type, KW_under, KW_using, KW_validate, KW_var, KW_when, KW_yield, LeftScanParens, ParenSymbols, RightScanParens, SpaceRequiredSymbols, SpecialNominalTypes, SpecialPathFormatTypes, SpecialStringFormatTypes, StandardSymbols, SYM_amp, SYM_arrow, SYM_at, SYM_bang, SYM_bangeq, SYM_bangeqeq, SYM_bar, SYM_bigarrow, SYM_colon, SYM_coloncolon, SYM_coma, SYM_div, SYM_dot, SYM_dotdotdot, SYM_eq, SYM_eqeq, SYM_eqeqeq, SYM_gt, SYM_gteq, SYM_hash, SYM_HOLE, SYM_implies, SYM_langle, SYM_lbrace, SYM_lbrack, SYM_lparen, SYM_lparenbar, SYM_lt, SYM_lteq, SYM_minus, SYM_negate, SYM_plus, SYM_positive, SYM_question, SYM_questionquestion, SYM_rangle, SYM_rbrace, SYM_rbrack, SYM_rparen, SYM_rparenbar, SYM_semicolon, SYM_times, TermRestrictions, KW_success, SYM_questionamp, SYM_questionstar } from "./parser_kw.js";
 
 type ParsePhase = number;
 const ParsePhase_RegisterNames: ParsePhase = 1;
@@ -2087,7 +2087,7 @@ class Parser {
             }
 
             const level = this.parseBuildInfo(KW_release);
-            const exp = this.parseChkLogicExpression();
+            const exp = this.parseTopLevelExpression("validation");
 
             preconds.push(new PreConditionDecl(this.env.currentFile, sinfo, tag, ii++, level, softcheck, exp));
 
@@ -2127,7 +2127,7 @@ class Parser {
             }
 
             const level = this.parseBuildInfo(KW_release);
-            const exp = this.parseChkLogicExpression();
+            const exp = this.parseTopLevelExpression("validation");
 
             postconds.push(new PostConditionDecl(this.env.currentFile, sinfo, tag, jj++, level, softcheck, exp));
 
@@ -4427,14 +4427,14 @@ class Parser {
         }
     }
 
-    private parseTopLevelOnlyExp(): Expression {
-        if(this.testToken(KW_ref)) {
+    private parseTopLevelOnlyExp(mode: "validation" | "condition" | "retasgn"): Expression {
+        if((mode !== "validation") && this.testToken(KW_ref)) {
             return this.parseRefPrefixExpression();
         }
-        else if(this.testToken(KW_do)) {
+        else if((mode === "retasgn") && this.testToken(KW_do)) {
             return this.parseTaskActionRValueExpression();
         }
-        else if(this.testToken(KW_Task)) {
+        else if((mode === "retasgn") && this.testToken(KW_Task)) {
             return this.parseExpression(); //just simple things like Task::currentID()...
         }
         else {
@@ -4485,7 +4485,7 @@ class Parser {
             }
 
             const oop = this.peekToken(2);
-            if(oop.kind === TokenStrings.IdentifierName && (oop.data === "run" || oop.data === "multi") || oop.data === "all" || oop.data === "dash" || oop.data === "dashAny" || oop.data === "race" || oop.data === "raceAny") {
+            if(oop.kind === TokenStrings.IdentifierName && (oop.data === "run" || oop.data === "multi" || oop.data === "all" || oop.data === "dash" || oop.data === "dashAny" || oop.data === "race" || oop.data === "raceAny")) {
                 return [this.parseTaskExecuteExpression(execmode), true];
             }
             else {
@@ -4499,71 +4499,172 @@ class Parser {
             return [this.parseAgentInvokeExpression(), true];
         }
         else {
-            return [this.parseTopLevelOnlyExp(), false];
+            return [this.parseTopLevelOnlyExp("retasgn"), false];
         }
     }
 
-    private parseConditionalCoreExpressionInfo(srcname: string | undefined, bexp: Expression): [ITestGuard, Expression, Expression] {
+    private parseTopLevelConditionalExpressionInfo(mode: "validation" | "condition"): [Expression, Expression] {
         this.ensureAndConsumeTokenAlways(SYM_questionquestion, "Conditional expression");
-        const itest = this.parseITestGuard(bexp, srcname);
-        const trueexp = this.parseExpression();
+        const trueexp = this.parseTopLevelOnlyExp(mode);
         this.ensureAndConsumeTokenAlways(SYM_colon, "Conditional expression");
-        const falseexp = this.parseExpression();
+        const falseexp = this.parseTopLevelOnlyExp(mode);
 
-        return [itest, trueexp, falseexp];
+        return [trueexp, falseexp];
     }
 
-    private parseChkLogicExpression(): ChkLogicExpression {
+    private parseTopLevelAndExpressionInfo(): Expression {
+        this.ensureAndConsumeTokenAlways(SYM_questionamp, "And expression");
+        const andexp = this.parseTopLevelOnlyExp("validation"); //RHS of and expression is always simple
+
+        return andexp;
+    }
+
+    private parseTopLevelImpliesExpressionInfo(): Expression {
+        this.ensureAndConsumeTokenAlways(SYM_implies, "Implies expression");
+        const impliesexp = this.parseTopLevelOnlyExp("validation");
+
+        return impliesexp;
+    }
+
+    private parseTopLevelExpression(mode: "validation" | "condition"): TopLevelExpression {
         const sinfo = this.peekToken().getSourceInfo();
+
+        const isparend = this.testToken(SYM_lparen);
+        let srcname: string | undefined = undefined;
+        let eexp: Expression;
 
         if(this.testFollows(SYM_lparen, TokenStrings.IdentifierName, SYM_eq)) {
             this.consumeToken(); //consume '('
-            const srcname = this.consumeTokenAndGetValue();
+            srcname = this.consumeTokenAndGetValue();
             this.consumeToken(); //consume '='
-            const eexp = this.parseTopLevelOnlyExp();
-            this.ensureAndConsumeTokenAlways(SYM_rparen, "ChkLogic expression"); //consume ')'
-
-            const ccinfo = this.parseConditionalCoreExpressionInfo(srcname, eexp);
-            return new ChkLogicConditionalExpression(sinfo, eexp, ccinfo[0], ccinfo[1], ccinfo[2]);
+            eexp = this.parseTopLevelOnlyExp(mode);
+            this.ensureAndConsumeTokenAlways(SYM_rparen, "TopLevel expression"); //consume ')'
         }
         else {
-            const eexp = this.parseTopLevelOnlyExp();
+            eexp = this.parseTopLevelOnlyExp(mode);
+        }
             
-            if(this.testToken(SYM_questionquestion)) {
-                const ccinfo = this.parseConditionalCoreExpressionInfo(undefined, eexp);
-                return new ChkLogicConditionalExpression(sinfo, eexp, ccinfo[0], ccinfo[1], ccinfo[2]);
+        let itguard = new ITestSimpleGuard(); 
+        if(this.checkITestFirstToken()) {
+            if(!isparend) {
+                this.recordErrorGeneral(sinfo, "Parens are required for ITest expression in ChkLogic expression");
             }
-            else if(this.testToken(SYM_lparen) || this.testToken(SYM_implies)) {
-                let itguard = new ITestSimpleGuard();
 
-                if(this.testToken(SYM_lparen)) {
-                    this.ensureAndConsumeTokenAlways(SYM_lparen, "ChkLogic expression");
-                    itguard = new ITestSimpleGuard();
-                    this.ensureAndConsumeTokenAlways(SYM_rparen, "ChkLogic expression");
-                }
-            
-            this.ensureAndConsumeTokenAlways(SYM_implies, "ChkLogic expression");
-            const rhs = this.parseExpression();
+            itguard = this.parseITestGuard(eexp, srcname);
+        }
+        else {
+            if(srcname !== undefined) {
+                this.recordErrorGeneral(sinfo, "Binder should not be specified without ITest in ChkLogic expression");
+            }
+        }
 
-            return new ChkLogicImpliesExpression(sinfo, eexp, itguard, rhs);
-            }
-            else {
-                return new ChkLogicBaseExpression(eexp);
-            }
+        if(this.testToken(SYM_questionquestion)) {
+            const ccinfo = this.parseTopLevelConditionalExpressionInfo(mode);
+            return new TopLevelConditionalExpression(sinfo, eexp, itguard, ccinfo[0], ccinfo[1]);
+        }
+        else if(this.testToken(SYM_questionamp)) {
+            const ccinfo = this.parseTopLevelAndExpressionInfo();
+            return new TopLevelAndExpression(sinfo, eexp, itguard, ccinfo);
+        }
+        else if(this.testToken(SYM_implies)) {
+            const rhs = this.parseTopLevelImpliesExpressionInfo();
+            return new TopLevelImpliesExpression(sinfo, eexp, itguard, rhs);
+        }
+        else {
+            return new TopLevelBaseExpression(sinfo, eexp);
         }
     }
 
-    private parseChkLogicScopedExpression(boundtemplates: Set<string>): ChkLogicExpression {
+    private parseTopLevelExpressionScoped(boundtemplates: Set<string>): TopLevelExpression {
         this.env.pushStandardFunctionScope([], boundtemplates, this.wellknownTypes.get("Bool"));
         this.env.pushBlockScope();
-        const exp = this.parseChkLogicExpression();
+        const exp = this.parseTopLevelExpression("validation");
         this.env.popBlockScope();
         this.env.popStandardFunctionScope();
 
         return exp;
     }
 
-    private parse
+    private parseTopLevelConditionalExpressionInfoRetAsgn(): [Expression, Expression] {
+        this.ensureAndConsumeTokenAlways(SYM_questionquestion, "Conditional expression");
+        const trueexp = this.parseTopLevelOnlyExp("retasgn");
+        this.ensureAndConsumeTokenAlways(SYM_colon, "Conditional expression");
+        const falseexp = this.parseTopLevelOnlyExp("retasgn");
+
+        return [trueexp, falseexp];
+    }
+
+    private parseAssignRHSExpression(): TopLevelExpression | AssignShortCircuitExpression  {
+        const sinfo = this.peekToken().getSourceInfo();
+
+        const isparend = this.testToken(SYM_lparen);
+        let srcname: string | undefined = undefined;
+        let eexp: Expression;
+        let standalone = false;
+
+        if(this.testFollows(SYM_lparen, TokenStrings.IdentifierName, SYM_eq)) {
+            this.consumeToken(); //consume '('
+            srcname = this.consumeTokenAndGetValue();
+            this.consumeToken(); //consume '='
+            eexp = this.parseTopLevelOnlyExp("retasgn");
+            this.ensureAndConsumeTokenAlways(SYM_rparen, "TopLevel expression"); //consume ')'
+        }
+        else {
+            [eexp, standalone] = this.parseStandaloneTopLevelOnlyExp();
+        }
+            
+        let itguard = new ITestSimpleGuard(); 
+        if(this.checkITestFirstToken()) {
+            if(!isparend || standalone) {
+                this.recordErrorGeneral(sinfo, "Parens are required for ITest expression in ChkLogic expression");
+            }
+
+            itguard = this.parseITestGuard(eexp, srcname);
+        }
+        else {
+            if(srcname !== undefined) {
+                this.recordErrorGeneral(sinfo, "Binder should not be specified without ITest in ChkLogic expression");
+            }
+        }
+
+        if(this.testToken(SYM_questionstar)) {
+            this.consumeToken(); //consume '?*'
+            
+            const itguard = this.parseITestGuard(eexp, srcname);
+            const isdefault = this.testToken(SYM_bigarrow);
+
+            let failexp: Expression | undefined = undefined;
+            if(this.testAndConsumeTokenIf(SYM_colon)) {
+                failexp = this.parseReturnRHSExpression();
+            }
+            
+            return new AssignShortCircuitExpression(eexp, itguard, isdefault, failexp);
+        }
+        else if(standalone) {
+            return new TopLevelBaseExpression(sinfo, eexp);
+        }
+        else {
+            if(this.testToken(SYM_questionquestion)) {
+                const ccinfo = this.parseTopLevelConditionalExpressionInfoRetAsgn();
+                return new TopLevelConditionalExpression(sinfo, eexp, itguard, ccinfo[0], ccinfo[1]);
+            }
+            else if(this.testToken(SYM_questionamp)) {
+                const ccinfo = this.parseTopLevelAndExpressionInfo();
+                return new TopLevelAndExpression(sinfo, eexp, itguard, ccinfo);
+            }
+            else if(this.testToken(SYM_implies)) {
+                const rhs = this.parseTopLevelImpliesExpressionInfo();
+                return new TopLevelImpliesExpression(sinfo, eexp, itguard, rhs);
+            }
+            else {
+                return new TopLevelBaseExpression(sinfo, eexp);
+            }
+        }
+    }
+
+    private parseReturnRHSExpression(): TopLevelExpression | ReturnDefaultExpression {
+        xxxx;
+    }
 
     private parseStatementExpression(): Statement {
         const sinfo = this.peekToken().getSourceInfo();

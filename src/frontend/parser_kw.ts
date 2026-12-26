@@ -270,7 +270,7 @@ const SYM_eq = "=";
 const SYM_semicolon = ";";
 const SYM_question = "?";
 const SYM_questionquestion = "??";
-const SYM_questionand = "?&";
+const SYM_questionamp = "?&";
 const SYM_questionstar = "?*";
 const SYM_dotdotdot = "...";
 const SYM_HOLE = "$?_";
@@ -310,7 +310,7 @@ const StandardSymbols = [
     SYM_semicolon,
     SYM_question,
     SYM_questionquestion,
-    SYM_questionand,
+    SYM_questionamp,
     SYM_questionstar,
     SYM_dotdotdot,
     SYM_HOLE,
@@ -490,7 +490,7 @@ export {
     SYM_semicolon,
     SYM_question,
     SYM_questionquestion,
-    SYM_questionand,
+    SYM_questionamp,
     SYM_questionstar,
     SYM_dotdotdot,
     SYM_HOLE,
